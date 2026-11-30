@@ -14,7 +14,8 @@
   ],
   "host_permissions": [
     "https://raw.githubusercontent.com/*",
-    "https://gist.githubusercontent.com/*"
+    "https://gist.githubusercontent.com/*",
+    "https://api.github.com/*"
   ],
   "options_page": "options.html",
   "content_scripts": [

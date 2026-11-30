@@ -9,9 +9,24 @@
   let url = '';
   try { url = (await chrome.storage.sync.get('aqUrl')).aqUrl || AQ_DEFAULT_URL; } catch { url = AQ_DEFAULT_URL; }
 
+  // raw.githubusercontent.com caches a branch file for 5 minutes whatever the query string: a push followed by a
+  // refresh still got the old bot. The newest commit's id (GitHub API, not cached that way) gives a link that is
+  // never stale: .../<commit>/dist/... ; any failure falls back to the branch link.
+  async function freshUrl(u) {
+    const m = u.match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/);
+    if (!m) return u;
+    try {
+      const r = await fetch(`https://api.github.com/repos/${m[1]}/${m[2]}/commits/${m[3]}`, { cache: 'no-store', headers: { Accept: 'application/vnd.github.sha' } });
+      const sha = r.ok ? (await r.text()).trim() : '';
+      if (/^[0-9a-f]{40}$/.test(sha)) return `https://raw.githubusercontent.com/${m[1]}/${m[2]}/${sha}/${m[4]}`;
+    } catch {}
+    return u;
+  }
+
   if (url) {
     try {
-      const r = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
+      const fresh = await freshUrl(url);
+      const r = await fetch(fresh + (fresh.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
       const code = r.ok ? await r.text() : '';
       if (code.includes(MARK)) {
         try { await chrome.storage.local.set({ aqCode: code }); } catch {}
