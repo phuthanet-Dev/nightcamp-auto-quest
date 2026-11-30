@@ -1,8 +1,14 @@
-# publish only the bot and the extension
+# publish only the OBFUSCATED bot (dist/) and the extension — never the readable source
 /*
 !/.gitignore
-!/nightcamp-auto-quest.user.js
+!/dist/
 !/extension/
 !/tools/
+!/package.json
+!/package-lock.json
 /tools/*
 !/tools/build-extension.py
+
+# readable source + build tooling stay local
+/nightcamp-auto-quest.user.js
+/node_modules/

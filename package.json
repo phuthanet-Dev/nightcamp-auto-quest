@@ -1,0 +1,9 @@
+{
+  "name": "nightcamp-auto-quest-build",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Build tooling (obfuscation) for the Night Camp bot. Not part of the shipped code.",
+  "devDependencies": {
+    "javascript-obfuscator": "^4.1.1"
+  }
+}
