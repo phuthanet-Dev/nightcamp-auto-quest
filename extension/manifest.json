@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Night Camp Auto Quest",
-  "version": "3.99",
+  "version": "4.00",
   "description": "ผู้ช่วยแคมป์ (บอทเควส) สำหรับ Night Camp — โหลดบอทเวอร์ชันล่าสุดจาก GitHub เองทุกครั้งที่เปิดเกม",
   "icons": {
     "16": "icons/icon16.png",
