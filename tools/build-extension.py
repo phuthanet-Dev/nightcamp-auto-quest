@@ -60,6 +60,10 @@ def main() -> int:
         return 1
     version = m.group(1)
 
+    # the panel shows AQ_VER: keep it equal to @version (it was a hard-coded v3.87 for ten releases)
+    code = re.sub(r"const AQ_VER = '[^']*';", f"const AQ_VER = '{version}';", code)
+    SRC.write_text(code, encoding='utf-8')
+
     banner_match = BANNER_RE.search(code)
     if not banner_match:
         print('ไม่เจอหัว ==UserScript== ในสคริปต์', file=sys.stderr)
