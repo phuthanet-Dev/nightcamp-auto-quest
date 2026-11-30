@@ -1,0 +1,8 @@
+# publish only the bot and the extension
+/*
+!/.gitignore
+!/nightcamp-auto-quest.user.js
+!/extension/
+!/tools/
+/tools/*
+!/tools/build-extension.py
